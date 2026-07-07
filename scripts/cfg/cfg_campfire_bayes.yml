@@ -1,0 +1,66 @@
+# =====================================================================
+# cfg_campfire_bayes.yml
+#
+# MCMC configuration for fitting CAMPFIRE damping-wing spectra.
+# Continuum (A_1500_uJy, beta_fnu) is FIXED from spec_npz meta and is NOT
+# an MCMC parameter. MCMC is 5-D: (EW, DV, logRbub, logNHI, fcov).
+# =====================================================================
+
+# ----------------------------------------------------------
+# Fitting window in REST FRAME [A].
+# The LSF-convolved model and the data are compared inside this window.
+# Covers blue side of Lya line, the line, the red damping wing, and a
+# bit of continuum. Continuum is fixed so no redward anchoring needed.
+# ----------------------------------------------------------
+fit_window:
+  rest_min_A: 1180.0
+  rest_max_A: 1350.0
+
+# ----------------------------------------------------------
+# Flat priors on the 5 MCMC parameters.
+# ----------------------------------------------------------
+priors:
+  EW:      [0.0,    300.0]    # rest-frame Lya EW [A], emission only
+  DV:      [-200.0, 1000.0]   # Lya velocity offset from systemic [km/s]
+  logRbub: [-1.0,   2.5]      # log10(R_bub / cMpc), 0.1 to ~316 cMpc
+  logNHI:  [17.0,   24.0]     # log10(N_HI / cm^-2) for the DLA
+  fcov:    [0.0,    1.0]      # DLA covering fraction
+
+# ----------------------------------------------------------
+# Intrinsic Lya emission line model (BEFORE instrumental LSF).
+# NOTE: For PRISM (R=100), intrinsic FWHM is degenerate with the LSF.
+# For G140H it is partially identifiable. Kept fixed in this iteration.
+# ----------------------------------------------------------
+line:
+  fwhm_kms: 250.0
+
+# ----------------------------------------------------------
+# IGM damping wing physics. xHI_IGM is the neutral fraction OUTSIDE
+# the bubble. These values must match the IGM LUT meta exactly or the
+# fitter raises a hard error.
+# ----------------------------------------------------------
+igm_model:
+  xHI_IGM: 1.0
+  T_IGM:   1.0e4
+  T_DLA:   1.0e4
+  X_H:     0.75
+  n_z_igm: 4000
+  R_eps:   1.0e-3
+
+# ----------------------------------------------------------
+# emcee EnsembleSampler.
+# ----------------------------------------------------------
+sampler:
+  nwalkers: 64
+  nsteps:   3000
+  nburn:    1000
+  thin:     5
+  seed:     42
+
+# ----------------------------------------------------------
+# Output controls.
+# ----------------------------------------------------------
+output:
+  ppc_draw:        50
+  save_chain_full: true
+  save_logprob:    true

@@ -1,0 +1,18 @@
+{
+  "spec": "output/spec_npz/capers_cosmos_51918.npz",
+  "cfg": "scripts/cfg/cfg_campfire_bayes.yml",
+  "igm_lut_path": "output/igm_lut/capers_cosmos_51918_lut.npz",
+  "spectrum_id": "capers_cosmos_51918",
+  "target_id": "capers_cosmos_51918",
+  "z": 7.13,
+  "R_obs": 100.0,
+  "Muv": -19.750987090002624,
+  "ingestion_hash": "c3e29f8f4762a4c885453c6a12c7de61",
+  "runtime_sec": 8.523091793060303,
+  "acceptance_fraction": 0.3002604166666667,
+  "n_samples": 25600,
+  "nwalkers": 64,
+  "nsteps": 3000,
+  "nburn": 1000,
+  "thin": 5
+}
