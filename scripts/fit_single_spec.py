@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-final_03_fit_single_spec.py
+fit_single_spec.py
 
 Run MCMC inference on ONE spec_npz file (mock or CAMPFIRE; same code path).
 

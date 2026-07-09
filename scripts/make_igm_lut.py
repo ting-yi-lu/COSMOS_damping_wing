@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-final_01_make_igm_lut.py
+make_igm_lut.py
 
 Build IGM damping-wing LUTs. Two modes:
 
@@ -9,7 +9,7 @@ mock mode
 Reads a paramrec config (with global.z, spectrum.rest_min_A/max_A, and
 instrument.R_obs_grid). Writes one LUT per R_obs at the cfg z.
 
-  python final_01_make_igm_lut.py \
+  python make_igm_lut.py \
       --mode mock \
       --cfg cfg/cfg_paramrec_bayes.yml \
       --outdir Data/runs/paramrec_XXX/igm_lut
@@ -20,7 +20,7 @@ Reads every spec_npz in --specdir and builds ONE LUT per spectrum, at
 that spectrum's exact z and on its exact wavelength grid. Uses physics
 parameters from the campfire cfg (igm_model section).
 
-  python final_01_make_igm_lut.py \
+  python make_igm_lut.py \
       --mode campfire \
       --cfg cfg/cfg_campfire_bayes.yml \
       --specdir Data/runs/campfire_XXX/spec_npz \

@@ -13,8 +13,8 @@
 # bit of continuum. Continuum is fixed so no redward anchoring needed.
 # ----------------------------------------------------------
 fit_window:
-  rest_min_A: 1180.0
-  rest_max_A: 1350.0
+  rest_min_A: 1180.0 # minimum rest-frame wavelength [A]
+  rest_max_A: 1350.0 # maximum rest-frame wavelength [A]
 
 # ----------------------------------------------------------
 # Flat priors on the 5 MCMC parameters.
@@ -32,7 +32,7 @@ priors:
 # For G140H it is partially identifiable. Kept fixed in this iteration.
 # ----------------------------------------------------------
 line:
-  fwhm_kms: 250.0
+  fwhm_kms: 250.0 # intrinsic Lya FWHM [km/s] (Gaussian sigma = FWHM / 2.355)
 
 # ----------------------------------------------------------
 # IGM damping wing physics. xHI_IGM is the neutral fraction OUTSIDE
@@ -40,27 +40,27 @@ line:
 # fitter raises a hard error.
 # ----------------------------------------------------------
 igm_model:
-  xHI_IGM: 1.0
-  T_IGM:   1.0e4
-  T_DLA:   1.0e4
-  X_H:     0.75
-  n_z_igm: 4000
-  R_eps:   1.0e-3
+  xHI_IGM: 1.0   # IGM neutral fraction outside the bubble
+  T_IGM:   1.0e4 # IGM temperature [K] 
+  T_DLA:   1.0e4 # DLA temperature [K]
+  X_H:     0.75  # hydrogen fraction 
+  n_z_igm: 4000  # number of redshift steps for IGM damping wing integration. 
+  R_eps:   1.0e-3 # small distance to avoid singularity in damping wing integral [cMpc]
 
 # ----------------------------------------------------------
 # emcee EnsembleSampler.
 # ----------------------------------------------------------
 sampler:
-  nwalkers: 64
-  nsteps:   3000
-  nburn:    1000
-  thin:     5
-  seed:     42
+  nwalkers: 64 # number of walkers (chains) in the ensemble
+  nsteps:   3000 # number of steps per walker
+  nburn:    1000 # number of burn-in steps to discard
+  thin:     5 # thinning factor for saving the chain (1 = save all steps)
+  seed:     42 # random seed for reproducibility
 
 # ----------------------------------------------------------
 # Output controls.
 # ----------------------------------------------------------
 output:
-  ppc_draw:        50
-  save_chain_full: true
-  save_logprob:    true
+  ppc_draw:        50 # number of posterior predictive draws to save
+  save_chain_full: true # save the full MCMC chain (after burn-in and thinning)
+  save_logprob:    true # save the log-probability of each sample in the chain
