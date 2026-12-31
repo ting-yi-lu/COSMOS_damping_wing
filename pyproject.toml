@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dampingwing"
+version = "0.1.0"
+description = "Lyman-alpha damping-wing forward model and fit of the ionized-bubble size for galaxy spectra"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=2.0", "scipy>=1.11", "astropy>=6.1", "nautilus-sampler>=1.0",
+    "emcee>=3.1", "corner", "matplotlib", "pyyaml",
+]
+authors = [{ name = "Ting-Yi Lu" }]
+
+[project.optional-dependencies]
+notebook = ["jupyterlab"]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+dampingwing = ["data/*.csv"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
